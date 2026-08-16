@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>과거완료 & 영어 시제 마스터 트레이닝</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Chosen Palette: Warm Sand & Olive Sage */
+        :root {
+            --bg-main: #fcfbf7;
+            --card-bg: #ffffff;
+            --accent-green: #2d5e43;
+            --accent-sage: #3b7a57;
+            --accent-amber: #d97706;
+            --text-main: #1f2937;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 260px;
+            max-height: 300px;
+        }
+
+        .chip-btn {
+            transition: all 0.15s ease-in-out;
+        }
+        .chip-btn:hover {
+            transform: translateY(-1px);
+        }
+        .chip-btn:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">⏳</span>
+                <div>
+                    <h1 class="text-xl font-bold text-stone-800">과거완료 & 영어 시제 마스터 트레이닝</h1>
+                    <p class="text-xs text-stone-500">대과거(had + p.p.) • 12시제 체계 • 핵심 규칙 • 영작 트레이닝</p>
+                </div>
+            </div>
+            
+            <nav class="flex flex-wrap gap-2 bg-stone-100 p-1 rounded-xl text-sm font-medium">
+                <button onclick="switchTab('overview')" id="tab-overview" class="px-4 py-2 rounded-lg bg-white shadow-sm text-emerald-800 font-bold transition">
+                    💡 과거완료 & 12시제 총정리
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="px-4 py-2 rounded-lg text-stone-600 hover:text-stone-900 transition">
+                    📝 과거완료 (had p.p.) 카드 영작
+                </button>
+                <button onclick="switchTab('test')" id="tab-test" class="px-4 py-2 rounded-lg text-stone-600 hover:text-stone-900 transition">
+                    🎯 O/X & 시제 진단 테스트
+                </button>
+            </nav>
+             <!-- 메인 포털 이동 버튼 (상단 헤더 오른쪽) -->
+            <a href="https://gray-humpback.github.io/grammargo/" target="_self" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition shadow-sm flex items-center gap-1.5 shrink-0">
+                    <span>🏠</span> <span>메인 포털로 돌아가기</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full space-y-8">
+
+        <!-- SECTION 1: EXPANDED CONCEPT & ALL TENSES OVERVIEW -->
+        <section id="sec-overview" class="space-y-8">
+            
+            <!-- 1. Past Perfect Deep Dive -->
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-6 space-y-4">
+                <h2 class="text-lg font-bold text-emerald-900 flex items-center gap-2">
+                    <span>📌</span> 과거완료(Past Perfect: had + p.p.) 핵심 원리
+                </h2>
+                <p class="text-sm text-stone-700 leading-relaxed">
+                    과거완료는 과거의 특정 기준 시점(기준 과거)보다 <strong>더 이전에 발생한 사건(대과거)</strong>이 기준 과거 시점까지 영향을 미치거나, 그 상태가 지속되었음을 표현할 때 사용하는 핵심 시제입니다.
+                </p>
+
+                <!-- Interactive CSS Timeline Graphic -->
+                <div class="bg-white p-5 rounded-xl border border-emerald-200 shadow-sm space-y-3">
+                    <div class="text-xs font-bold text-stone-500 text-center">⏳ 시간의 흐름과 대과거의 위치 (Timeline of Past Perfect)</div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 text-center items-center gap-3 relative">
+                        <div class="bg-amber-50 border-2 border-amber-300 p-4 rounded-xl shadow-xs">
+                            <span class="px-2 py-0.5 bg-amber-200 text-amber-900 rounded text-[11px] font-bold block w-fit mx-auto mb-1">대과거 (Great Past)</span>
+                            <span class="text-sm text-amber-900 font-mono font-bold">had + p.p.</span>
+                            <p class="text-xs text-stone-600 mt-1">내가 지갑을 잃어버림 (오전 10시)</p>
+                        </div>
+                        <div class="text-stone-400 font-bold text-xl hidden md:block">➔</div>
+                        <div class="bg-emerald-50 border-2 border-emerald-300 p-4 rounded-xl shadow-xs">
+                            <span class="px-2 py-0.5 bg-emerald-200 text-emerald-900 rounded text-[11px] font-bold block w-fit mx-auto mb-1">기준 과거 (Reference Past)</span>
+                            <span class="text-sm text-emerald-900 font-mono font-bold">과거동사 (v-ed)</span>
+                            <p class="text-xs text-stone-600 mt-1">지갑이 없다는 걸 깨달음 (오후 2시)</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-stone-700 text-center italic bg-stone-50 py-2.5 px-3 rounded-lg border border-stone-200">
+                        "When I checked my pocket at 2 p.m., I realized that I <strong>had lost</strong> my wallet." (2시에 확인했을 때, 이미 지갑을 잃어버렸다는 것을 깨달았다)
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. Past Perfect 4 Major Usages -->
+            <div>
+                <h3 class="text-md font-bold text-stone-800 mb-3 flex items-center gap-2">
+                    <span>💡</span> 과거완료의 4가지 주요 용법 (Usages of Past Perfect)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm hover:border-emerald-500 transition">
+                        <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-xs font-bold">완료 (Completion)</span>
+                        <h4 class="font-bold text-stone-800 text-sm mt-2">과거 시점 이전의 완료</h4>
+                        <p class="text-xs text-stone-600 mt-1">기준 과거보다 전에 이미 동작이 끝남.<br><em>주요 힌트: already, just, yet</em></p>
+                        <p class="text-[11px] text-emerald-800 font-mono mt-2 bg-emerald-50 p-1.5 rounded">The train <strong>had already left</strong> when I arrived.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm hover:border-emerald-500 transition">
+                        <span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded text-xs font-bold">경험 (Experience)</span>
+                        <h4 class="font-bold text-stone-800 text-sm mt-2">과거 이전까지의 경험</h4>
+                        <p class="text-xs text-stone-600 mt-1">과거 특정 시점까지 ~해본 적이 있음.<br><em>주요 힌트: ever, never, before</em></p>
+                        <p class="text-[11px] text-blue-800 font-mono mt-2 bg-blue-50 p-1.5 rounded">I <strong>had never seen</strong> such a huge whale before.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm hover:border-emerald-500 transition">
+                        <span class="px-2 py-0.5 bg-purple-100 text-purple-800 rounded text-xs font-bold">계속 (Continuation)</span>
+                        <h4 class="font-bold text-stone-800 text-sm mt-2">과거 이전부터 계속됨</h4>
+                        <p class="text-xs text-stone-600 mt-1">대과거부터 기준 과거까지 계속 유지됨.<br><em>주요 힌트: for, since</em></p>
+                        <p class="text-[11px] text-purple-800 font-mono mt-2 bg-purple-50 p-1.5 rounded">They <strong>had lived</strong> in London for 10 years until 2020.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm hover:border-emerald-500 transition">
+                        <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-xs font-bold">결과 (Result)</span>
+                        <h4 class="font-bold text-stone-800 text-sm mt-2">대과거의 결과가 과거에 미침</h4>
+                        <p class="text-xs text-stone-600 mt-1">과거 이전에 일어난 일의 결과가 과거 시점까지 지속됨.</p>
+                        <p class="text-[11px] text-amber-800 font-mono mt-2 bg-amber-50 p-1.5 rounded">He <strong>had lost</strong> his key, so he couldn't enter.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. English 12 Tenses Master Chart (시제 총정리) -->
+            <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-2 border-b pb-3">
+                    <div>
+                        <h3 class="text-md font-bold text-stone-800 flex items-center gap-2">
+                            <span>📊</span> 영어 12시제(12 Tenses) 완벽 총정리 매트릭스
+                        </h3>
+                        <p class="text-xs text-stone-500 mt-0.5">기본, 진행, 완료, 완료진행 시제의 형태와 의미를 한눈에 비교해보세요.</p>
+                    </div>
+                    <span class="px-3 py-1 bg-stone-100 text-stone-700 text-xs font-bold rounded-lg w-fit">시간축: 과거 ↔ 현재 ↔ 미래</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="bg-stone-100 text-stone-700 font-bold border-b border-stone-200">
+                                <th class="p-2.5">구분</th>
+                                <th class="p-2.5">과거 (Past)</th>
+                                <th class="p-2.5">현재 (Present)</th>
+                                <th class="p-2.5">미래 (Future)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-200 text-stone-700">
+                            <tr>
+                                <td class="p-2.5 font-bold bg-stone-50 text-stone-800">단순 (Simple)</td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">worked / stayed</strong><br><span class="text-stone-500">과거의 단순 사실/동작</span></td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">works / stays</strong><br><span class="text-stone-500">현재의 상태/반복적 습관</span></td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">will work / stay</strong><br><span class="text-stone-500">미래의 의지/예정</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 font-bold bg-stone-50 text-stone-800">진행 (Continuous)</td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">was/were working</strong><br><span class="text-stone-500">과거 시점에 진행 중</span></td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">am/is/are working</strong><br><span class="text-stone-500">지금 이 순간 진행 중</span></td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">will be working</strong><br><span class="text-stone-500">미래 시점에 진행 중일 것</span></td>
+                            </tr>
+                            <tr class="bg-emerald-50/30">
+                                <td class="p-2.5 font-bold bg-emerald-100/50 text-emerald-900">완료 (Perfect)</td>
+                                <td class="p-2.5 bg-emerald-100/40"><strong class="font-mono text-emerald-900 font-bold">had worked</strong><br><span class="text-emerald-800 font-medium">대과거~기준 과거 영향</span></td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">have/has worked</strong><br><span class="text-stone-500">과거~현재 영향을 미침</span></td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">will have worked</strong><br><span class="text-stone-500">미래 특정 시점에 완료됨</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 font-bold bg-stone-50 text-stone-800">완료진행 (Perf. Cont.)</td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">had been working</strong><br><span class="text-stone-500">대과거~과거까지 지속 진행</span></td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">have/has been working</strong><br><span class="text-stone-500">과거~현재까지 계속 진행</span></td>
+                                <td class="p-2.5"><strong class="font-mono text-emerald-800">will have been working</strong><br><span class="text-stone-500">미래까지 계속 진행될 것</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. Key English Tense Rules & Pitfalls -->
+            <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-4">
+                <h3 class="text-md font-bold text-stone-800 flex items-center gap-2">
+                    <span>⚡</span> 실수하기 쉬운 핵심 시제 특수 규칙 4가지
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-1">
+                        <strong class="text-amber-700 block font-bold text-sm">1. 시간·조건 부사절에서는 현재가 미래를 대용</strong>
+                        <p class="text-stone-600"><code>when, if, until, as soon as, before, after</code> 등의 부사절 내부에서는 미래의 일이라도 <code>will</code>을 쓰지 않고 <strong>현재시제</strong>를 씁니다.</p>
+                        <p class="text-stone-500 font-mono text-[11px] bg-white p-1.5 rounded border border-stone-200 mt-1">If it <u>rains</u> (O) / <u>will rain</u> (X) tomorrow, we will stay home.</p>
+                    </div>
+                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-1">
+                        <strong class="text-amber-700 block font-bold text-sm">2. 명확한 과거 부사와 현재완료의 결합 금지</strong>
+                        <p class="text-stone-600"><code>yesterday, ago, last week, in 1999, when</code> 등 명확한 과거 시점 단어는 <strong>단순 과거시제</strong>만 함께 쓸 수 있습니다 (현재완료 불가).</p>
+                        <p class="text-stone-500 font-mono text-[11px] bg-white p-1.5 rounded border border-stone-200 mt-1">She <u>visited</u> (O) / <u>has visited</u> (X) Rome 2 years ago.</p>
+                    </div>
+                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-1">
+                        <strong class="text-amber-700 block font-bold text-sm">3. 과학적 사실·불변의 진리는 항상 현재시제</strong>
+                        <p class="text-stone-600">주절의 시제가 과거라도, 진리/자연 법칙/습관적 사실은 시제 일치의 예외로서 <strong>항상 현재형</strong>을 유지합니다.</p>
+                        <p class="text-stone-500 font-mono text-[11px] bg-white p-1.5 rounded border border-stone-200 mt-1">Our teacher said that light <u>travels</u> faster than sound.</p>
+                    </div>
+                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-1">
+                        <strong class="text-amber-700 block font-bold text-sm">4. 접속사 before/after 사용 시 단순 과거 혼용 가능</strong>
+                        <p class="text-stone-600"><code>before</code>나 <code>after</code>처럼 사건의 전후 관계가 완벽히 명확한 접속사가 사용된 문장에서는 <code>had p.p.</code> 대신 단순 과거시제로 대신할 수 있습니다.</p>
+                        <p class="text-stone-500 font-mono text-[11px] bg-white p-1.5 rounded border border-stone-200 mt-1">He left before I arrived = He had left before I arrived.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center pt-2">
+                <button onclick="switchTab('practice')" class="px-8 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl shadow-md transition transform hover:scale-105 flex items-center gap-2 mx-auto text-sm">
+                    <span>👉</span> 과거완료(had p.p.) 단어 카드 영작 연습하러 가기
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PAST PERFECT CENTRIC PRACTICE (PURE HAD + P.P.) -->
+        <section id="sec-practice" class="hidden space-y-6">
+            <!-- Filter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-bold text-stone-700">연습 영역 선택:</span>
+                    <button onclick="setCategory('all')" id="cat-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white">전체 과거완료 (15문항)</button>
+                    <button onclick="setCategory('pastperf_basic')" id="cat-pastperf_basic" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200">대과거·완료·경험</button>
+                    <button onclick="setCategory('pastperf_adv')" id="cat-pastperf_adv" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200">계속·결과 & 접속사 구문</button>
+                </div>
+                <div class="text-xs text-stone-500">
+                    💡 단어 카드를 순서대로 클릭하고, 입력창에서 동사를 <strong>had + p.p.</strong> 형태로 바르게 변형해 보세요!
+                </div>
+            </div>
+
+            <!-- Card View Container -->
+            <div id="practice-card-container" class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+                <!-- Dynamically Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 3: QUIZ & DIAGNOSTIC -->
+        <section id="sec-test" class="hidden space-y-6">
+            <div class="bg-stone-900 text-white p-6 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-6 shadow-md">
+                <div>
+                    <span class="px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full text-xs font-bold">실전 문법 진단</span>
+                    <h2 class="text-xl md:text-2xl font-bold mt-2">과거완료 & 시제 O/X 및 진단 테스트</h2>
+                    <p class="text-xs text-stone-400 mt-1">대과거 판단 기준 및 핵심 시제 규칙을 얼마나 잘 이해했는지 점검해보세요.</p>
+                </div>
+                <button onclick="resetTest()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold rounded-xl text-sm transition shrink-0">
+                    🔄 테스트 다시 시작
+                </button>
+            </div>
+
+            <!-- Quiz Grid -->
+            <div id="quiz-wrapper" class="space-y-6">
+                <!-- Dynamic Quiz Questions Rendered Here -->
+            </div>
+
+            <!-- Test Summary Chart Dashboard -->
+            <div id="quiz-results" class="hidden bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-6">
+                <h3 class="text-xl font-bold text-center text-stone-800">🎯 시제 진단 평가 결과 리포트</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="chart-container">
+                        <canvas id="scoreChart"></canvas>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                            <p class="text-xs text-stone-500">최종 점수</p>
+                            <p class="text-3xl font-extrabold text-emerald-700" id="final-score-text">0 / 0</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                            <p class="text-xs text-stone-500">시제 취약점 및 총평</p>
+                            <p class="text-sm font-medium text-stone-700 mt-1" id="diagnosis-text">테스트 제출 시 취약 시제 및 맞춤 설명이 표시됩니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-stone-200 py-6">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-stone-400">
+            © 2026 과거완료 & 영어 시제 총정리 마스터 트레이너 • Smart Grammar App
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Practice Dataset focused EXCLUSIVELY on Pure Past Perfect (had + p.p.)
+        const practiceData = [
+            // Category: pastperf_basic (대과거 / 완료 / 경험)
+            {
+                id: 1,
+                category: 'pastperf_basic',
+                categoryLabel: '대과거·완료',
+                kor: '내가 역에 도착했을 때, 기차는 이미 떠나고 없었다.',
+                scrambled: ['when', 'I', 'arrive', 'at', 'the', 'station,', 'the', 'train', 'have', 'already', 'leave'],
+                answer: 'When I arrived at the station, the train had already left.',
+                altAnswer: 'The train had already left when I arrived at the station.',
+                explanation: '내가 역에 도착한 과거 시점(arrived)보다 기차가 떠난 대과거 사건이 먼저 일어났으므로 had already left를 사용합니다.'
+            },
+            {
+                id: 2,
+                category: 'pastperf_basic',
+                categoryLabel: '대과거·결과',
+                kor: '나는 내 열쇠를 집에 두고 왔다는 것을 깨달았다.',
+                scrambled: ['I', 'realize', 'that', 'I', 'have', 'leave', 'my', 'key', 'at', 'home'],
+                answer: 'I realized that I had left my key at home.',
+                altAnswer: 'I realized that I had left my key at home',
+                explanation: '깨달은 과거 시점(realized)보다 열쇠를 집에 두고 온 일(대과거)이 더 먼저 발생했으므로 had left를 씁니다.'
+            },
+            {
+                id: 3,
+                category: 'pastperf_basic',
+                categoryLabel: '대과거·완료',
+                kor: '경찰이 도착하기 전에 도둑이 이미 도망쳤었다.',
+                scrambled: ['the', 'thief', 'have', 'already', 'run', 'away', 'before', 'the', 'police', 'arrive'],
+                answer: 'The thief had already run away before the police arrived.',
+                altAnswer: 'Before the police arrived, the thief had already run away.',
+                explanation: '경찰이 도착한 과거(arrived)보다 도둑이 도망친 사건이 먼저이므로 had already run away를 사용합니다.'
+            },
+            {
+                id: 4,
+                category: 'pastperf_basic',
+                categoryLabel: '과거완료 경험',
+                kor: '그녀는 그 영화를 이전에 이미 본 적이 있다고 말했다.',
+                scrambled: ['she', 'say', 'that', 'she', 'have', 'see', 'that', 'movie', 'before'],
+                answer: 'She said that she had seen that movie before.',
+                altAnswer: 'She said that she had seen that movie before',
+                explanation: '그녀가 말한 시점(said)보다 영화를 본 경험이 더 이전이므로 과거완료 경험 용법(had seen)을 씁니다.'
+            },
+            {
+                id: 5,
+                category: 'pastperf_basic',
+                categoryLabel: '대과거·완료',
+                kor: '내가 도착했을 때 그들은 이미 회의를 끝낸 상태였다.',
+                scrambled: ['they', 'have', 'already', 'finish', 'the', 'meeting', 'when', 'I', 'arrive'],
+                answer: 'They had already finished the meeting when I arrived.',
+                altAnswer: 'When I arrived, they had already finished the meeting.',
+                explanation: '도착한 순간(arrived) 회의는 이미 끝난 상태(had already finished)였습니다.'
+            },
+            {
+                id: 6,
+                category: 'pastperf_basic',
+                categoryLabel: '대과거·결과',
+                kor: '지수는 지갑을 잃어버려서 버스 표를 살 수 없었다.',
+                scrambled: ['Jisu', 'can', 'not', 'buy', 'a', 'bus', 'ticket', 'because', 'she', 'have', 'lose', 'her', 'wallet'],
+                answer: 'Jisu could not buy a bus ticket because she had lost her wallet.',
+                altAnswer: 'Jisu couldn\'t buy a bus ticket because she had lost her wallet.',
+                explanation: '표를 살 수 없었던 과거(could not buy) 원인이 지갑을 잃어버린 대과거(had lost)에 있습니다.'
+            },
+            {
+                id: 7,
+                category: 'pastperf_basic',
+                categoryLabel: '과거완료 경험',
+                kor: '나는 작년에 만나기 전까지 그 소문을 들어본 적이 없었다.',
+                scrambled: ['I', 'have', 'never', 'hear', 'the', 'rumor', 'until', 'I', 'meet', 'him', 'last', 'year'],
+                answer: 'I had never heard the rumor until I met him last year.',
+                altAnswer: 'Until I met him last year, I had never heard the rumor.',
+                explanation: '작년에 만난 과거 시점(met)까지 그 소문을 들어본 적이 없었던 대과거 경험이므로 had never heard를 씁니다.'
+            },
+            {
+                id: 8,
+                category: 'pastperf_basic',
+                categoryLabel: '대과거·완료',
+                kor: '선생님이 교실에 들어오셨을 때 학생들은 이미 청소를 마쳤었다.',
+                scrambled: ['when', 'the', 'teacher', 'enter', 'the', 'classroom,', 'the', 'students', 'have', 'already', 'clean', 'it'],
+                answer: 'When the teacher entered the classroom, the students had already cleaned it.',
+                altAnswer: 'The students had already cleaned it when the teacher entered the classroom.',
+                explanation: '선생님이 들어오신 과거(entered)보다 학생들이 청소를 완료한 대과거(had already cleaned)가 앞섭니다.'
+            },
+
+            // Category: pastperf_adv (계속 / 결과 & 접속사 구문)
+            {
+                id: 9,
+                category: 'pastperf_adv',
+                categoryLabel: '과거완료 계속',
+                kor: '그는 2020년까지 그 회사에서 10년 동안 일했었다.',
+                scrambled: ['he', 'have', 'work', 'at', 'the', 'company', 'for', '10', 'years', 'until', '2020'],
+                answer: 'He had worked at the company for 10 years until 2020.',
+                altAnswer: 'He had worked at the company for 10 years until 2020',
+                explanation: '2020년이라는 과거 시점 이전부터 10년 동안 계속 일했던 상태이므로 과거완료 계속 용법(had worked)입니다.'
+            },
+            {
+                id: 10,
+                category: 'pastperf_adv',
+                categoryLabel: '대과거·완료',
+                kor: '내가 전화했을 때 민수는 이미 저녁 식사를 마친 후였다.',
+                scrambled: ['Minsu', 'have', 'already', 'eaten', 'dinner', 'when', 'I', 'call', 'him'],
+                answer: 'Minsu had already eaten dinner when I called him.',
+                altAnswer: 'When I called him, Minsu had already eaten dinner.',
+                explanation: '내가 전화한 과거(called)보다 식사를 마친 대과거(had already eaten)가 앞섭니다.'
+            },
+            {
+                id: 11,
+                category: 'pastperf_adv',
+                categoryLabel: '대과거·완료',
+                kor: '우리가 극장에 도착했을 때 연극은 이미 시작해 있었다.',
+                scrambled: ['when', 'we', 'arrive', 'at', 'the', 'theater,', 'the', 'play', 'have', 'already', 'begin'],
+                answer: 'When we arrived at the theater, the play had already begun.',
+                altAnswer: 'The play had already begun when we arrived at the theater.',
+                explanation: '극장에 도착한 과거 시점(arrived)보다 연극이 시작한 대과거 사건이 앞서므로 had already begun(begin의 p.p.)을 씁니다.'
+            },
+            {
+                id: 12,
+                category: 'pastperf_adv',
+                categoryLabel: '대과거·결과',
+                kor: '내가 집에 왔을 때, 나의 가족은 이미 자러 가고 없었다.',
+                scrambled: ['when', 'I', 'come', 'home,', 'my', 'family', 'have', 'already', 'go', 'to', 'sleep'],
+                answer: 'When I came home, my family had already gone to sleep.',
+                altAnswer: 'My family had already gone to sleep when I came home.',
+                explanation: '집에 온 과거(came) 시점보다 가족이 이미 잠자리에 든 결과 상태(had already gone)를 표현합니다.'
+            },
+            {
+                id: 13,
+                category: 'pastperf_adv',
+                categoryLabel: '대과거·결과',
+                kor: '우리가 식당에 갔을 때, 식당은 이미 문을 닫아버린 상태였다.',
+                scrambled: ['when', 'we', 'go', 'to', 'the', 'restaurant,', 'it', 'have', 'already', 'close'],
+                answer: 'When we went to the restaurant, it had already closed.',
+                altAnswer: 'It had already closed when we went to the restaurant.',
+                explanation: '식당에 간 과거(went)보다 문을 닫아버린 사건이 더 이전이므로 had already closed를 사용합니다.'
+            },
+            {
+                id: 14,
+                category: 'pastperf_adv',
+                categoryLabel: '대과거·결과',
+                kor: '내가 그의 사무실을 방문했을 때 그는 이미 다른 도시로 이사하고 없었다.',
+                scrambled: ['when', 'I', 'visit', 'his', 'office,', 'he', 'have', 'already', 'move', 'to', 'another', 'town'],
+                answer: 'When I visited his office, he had already moved to another town.',
+                altAnswer: 'He had already moved to another town when I visited his office.',
+                explanation: '사무실을 방문한 시점(visited)보다 그가 이사를 가버린 결과(had already moved)가 먼저 발생하였습니다.'
+            },
+            {
+                id: 15,
+                category: 'pastperf_adv',
+                categoryLabel: '과거완료 관계절',
+                kor: '그녀는 자신이 직접 그렸던 그림을 나에게 보여주었다.',
+                scrambled: ['she', 'show', 'me', 'the', 'picture', 'that', 'she', 'have', 'paint', 'herself'],
+                answer: 'She showed me the picture that she had painted herself.',
+                altAnswer: 'She showed me the picture that she had painted herself',
+                explanation: '그림을 보여준 과거(showed) 시점보다 그 이전에 그림을 완성했던 대과거 사건이므로 had painted를 써야 합니다.'
+            }
+        ];
+
+        // Quiz Questions (OX and MC)
+        const oxQuizData = [
+            {
+                id: 101,
+                type: 'ox',
+                question: 'I didn\'t know that woman because I have never seen her before.',
+                correctAnswer: 'X',
+                correctSentence: 'I didn\'t know that woman because I had never seen her before.',
+                explanation: '내가 몰랐던 과거 시점(didn\'t know) 이전의 경험을 말하므로 현재완료가 아닌 과거완료(had never seen)를 써야 합니다.'
+            },
+            {
+                id: 102,
+                type: 'ox',
+                question: 'When I arrived at the station, the bus had already left.',
+                correctAnswer: 'O',
+                explanation: '내가 역에 도착한 과거(arrived)보다 버스가 떠난 대과거(had already left)가 먼저 일어났으므로 올바른 문장입니다.'
+            },
+            {
+                id: 103,
+                type: 'ox',
+                question: 'She has lived in Paris 3 years ago.',
+                correctAnswer: 'X',
+                correctSentence: 'She lived in Paris 3 years ago.',
+                explanation: 'ago와 같은 명확한 과거 시점 부사는 현재완료(has lived)와 함께 사용할 수 없으며 단순 과거형(lived)만 가능합니다.'
+            },
+            {
+                id: 104,
+                type: 'ox',
+                question: 'If it will rain tomorrow, we will cancel the trip.',
+                correctAnswer: 'X',
+                correctSentence: 'If it rains tomorrow, we will cancel the trip.',
+                explanation: '조건을 나타내는 접속사 If 절 내에서는 미래 상황이라도 will 대신 현재시제(rains)를 사용해야 합니다.'
+            },
+            {
+                id: 105,
+                type: 'ox',
+                question: 'The teacher explained that the moon goes around the Earth.',
+                correctAnswer: 'O',
+                explanation: '달이 지구를 도는 것과 같은 불변의 진리 및 과학적 사실은 주절이 과거(explained)라도 항상 현재형(goes)을 씁니다.'
+            },
+            {
+                id: 106,
+                type: 'mc',
+                question: 'When Minsu got to the cinema, the movie _______ already _______.',
+                options: ['has / started', 'had / started', 'was / starting'],
+                correctIdx: 1,
+                explanation: '영화관에 도착한 과거(got) 시점보다 영화가 먼저 시작된 것이므로 과거완료(had started)가 정답입니다.'
+            },
+            {
+                id: 107,
+                type: 'mc',
+                question: 'I realized that I _______ my umbrella on the bus.',
+                options: ['left', 'have left', 'had left'],
+                correctIdx: 2,
+                explanation: '깨달은 것(realized)보다 우산을 버스에 두고 내린 일(대과거)이 더 이전이므로 과거완료(had left)를 씁니다.'
+            },
+            {
+                id: 108,
+                type: 'mc',
+                question: 'He _______ English for 10 years when he moved to Canada.',
+                options: ['has studied', 'had studied', 'studies'],
+                correctIdx: 1,
+                explanation: '캐나다로 이사 간 과거(moved) 시점까지 10년 동안 공부했던 상태이므로 과거완료(had studied)가 알맞습니다.'
+            },
+            {
+                id: 109,
+                type: 'mc',
+                question: 'We will go for a walk as soon as he _______ his homework.',
+                options: ['finishes', 'will finish', 'finished'],
+                correctIdx: 0,
+                explanation: 'as soon as가 이끄는 시간 부사절에서는 미래의 상황이라도 현재시제(finishes)가 미래를 대신합니다.'
+            }
+        ];
+
+        // State variables
+        let currentCategory = 'all';
+        let currentPracticeIdx = 0;
+        let selectedChips = [];
+        let userQuizAnswers = {};
+
+        // DOM Loaded Init
+        document.addEventListener("DOMContentLoaded", () => {
+            renderPracticeCard();
+            renderQuizList();
+        });
+
+        // Tab Navigation
+        function switchTab(tabId) {
+            ['overview', 'practice', 'test'].forEach(t => {
+                document.getElementById(`sec-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                if (btn) btn.className = "px-4 py-2 rounded-lg text-stone-600 hover:text-stone-900 transition";
+            });
+
+            document.getElementById(`sec-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) activeBtn.className = "px-4 py-2 rounded-lg bg-white shadow-sm text-emerald-800 font-bold transition";
+        }
+
+        // Category Filter for Practice
+        function setCategory(cat) {
+            currentCategory = cat;
+            currentPracticeIdx = 0;
+            
+            ['all', 'pastperf_basic', 'pastperf_adv'].forEach(c => {
+                const b = document.getElementById(`cat-${c}`);
+                if (b) {
+                    b.className = (c === cat) 
+                        ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white"
+                        : "px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200";
+                }
+            });
+
+            renderPracticeCard();
+        }
+
+        // Helper: Filter Practice List
+        function getFilteredPracticeList() {
+            if (currentCategory === 'all') return practiceData;
+            return practiceData.filter(item => item.category === currentCategory);
+        }
+
+        // Render Practice Card
+        function renderPracticeCard() {
+            const list = getFilteredPracticeList();
+            const container = document.getElementById('practice-card-container');
+
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-center text-stone-500 py-8">해당 카테고리에 문항이 없습니다.</p>`;
+                return;
+            }
+
+            if (currentPracticeIdx >= list.length) currentPracticeIdx = 0;
+
+            const item = list[currentPracticeIdx];
+            selectedChips = [];
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <!-- Progress Info -->
+                    <div class="flex justify-between items-center border-b pb-3">
+                        <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">
+                            ${item.categoryLabel} (${currentPracticeIdx + 1} / ${list.length})
+                        </span>
+                    </div>
+
+                    <!-- Target Korean Statement -->
+                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                        <p class="text-xs text-stone-400 font-bold mb-1">우리말 문장 해석</p>
+                        <p class="text-lg font-bold text-stone-800">"${item.kor}"</p>
+                    </div>
+
+                    <!-- Drop Zone for Chips -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs font-bold text-stone-600">조합된 단어 (클릭하여 추가/삭제):</label>
+                            <button onclick="clearSelectedChips()" class="text-xs text-rose-600 hover:underline font-medium">초기화 ❌</button>
+                        </div>
+                        <div id="drop-zone" class="min-h-[56px] p-3 bg-stone-100 border-2 border-dashed border-stone-300 rounded-xl flex flex-wrap gap-2 items-center">
+                            <span class="text-stone-400 text-xs">아래 카드를 순서대로 클릭하세요.</span>
+                        </div>
+                    </div>
+
+                    <!-- Available Word Chips Pool -->
+                    <div>
+                        <p class="text-xs font-bold text-stone-600 mb-2">제시어 카드 (클릭하여 배치):</p>
+                        <div id="chips-pool" class="flex flex-wrap gap-2">
+                            ${item.scrambled.map((word, idx) => `
+                                <button onclick="selectChip('${word}', ${idx})" id="chip-${idx}" class="chip-btn px-3 py-1.5 bg-white border border-stone-300 hover:border-emerald-500 rounded-lg text-sm font-medium text-stone-700 shadow-sm">
+                                    ${word}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Interactive Editable Input for Verb Conjugation (had + p.p.) -->
+                    <div>
+                        <label class="text-xs font-bold text-stone-600 mb-1 block">직접 수정 또는 동사 변형 (have → had + p.p. 형태 고치기):</label>
+                        <input type="text" id="user-final-input" class="w-full p-3 border border-stone-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="조합된 문장이 자동으로 작성됩니다. 동사를 had + p.p. 형태의 과거완료로 고치세요." />
+                    </div>
+
+                    <!-- Bottom Action Controls: Previous / Submit / Next -->
+                    <div class="flex flex-wrap items-center gap-2 pt-2">
+                        <button onclick="prevPractice()" ${currentPracticeIdx === 0 ? 'disabled class="opacity-40 cursor-not-allowed px-3.5 py-2.5 bg-stone-100 text-stone-500 rounded-xl text-xs font-bold"' : 'class="px-3.5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-bold transition shadow-sm"'}>
+                            ◀ 이전
+                        </button>
+                        
+                        <button onclick="checkPracticeAnswer()" class="flex-1 min-w-[150px] py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold rounded-xl shadow transition">
+                            정답 확인 및 해설 보기 ✅
+                        </button>
+
+                        <button onclick="nextPractice()" ${currentPracticeIdx === list.length - 1 ? 'disabled class="opacity-40 cursor-not-allowed px-3.5 py-2.5 bg-stone-100 text-stone-500 rounded-xl text-xs font-bold"' : 'class="px-3.5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-bold transition shadow-sm"'}>
+                            다음 ▶
+                        </button>
+                    </div>
+
+                    <!-- Feedback Area -->
+                    <div id="practice-feedback" class="hidden p-4 rounded-xl border"></div>
+                </div>
+            `;
+        }
+
+        function selectChip(word, idx) {
+            const btn = document.getElementById(`chip-${idx}`);
+            if (btn.disabled) return;
+
+            btn.disabled = true;
+            btn.classList.add('opacity-40', 'cursor-not-allowed');
+
+            selectedChips.push({ word, idx });
+            updateDropZoneAndInput();
+        }
+
+        function removeChip(arrayIdx) {
+            const removed = selectedChips.splice(arrayIdx, 1)[0];
+            const btn = document.getElementById(`chip-${removed.idx}`);
+            if (btn) {
+                btn.disabled = false;
+                btn.classList.remove('opacity-40', 'cursor-not-allowed');
+            }
+            updateDropZoneAndInput();
+        }
+
+        function clearSelectedChips() {
+            selectedChips.forEach(item => {
+                const btn = document.getElementById(`chip-${item.idx}`);
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-40', 'cursor-not-allowed');
+                }
+            });
+            selectedChips = [];
+            updateDropZoneAndInput();
+        }
+
+        function updateDropZoneAndInput() {
+            const dropZone = document.getElementById('drop-zone');
+            const input = document.getElementById('user-final-input');
+
+            if (selectedChips.length === 0) {
+                dropZone.innerHTML = `<span class="text-stone-400 text-xs">아래 카드를 순서대로 클릭하세요.</span>`;
+                input.value = "";
+                return;
+            }
+
+            dropZone.innerHTML = selectedChips.map((item, index) => `
+                <span onclick="removeChip(${index})" class="chip-btn px-3 py-1 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-lg text-xs font-bold cursor-pointer hover:bg-rose-100 hover:text-rose-800 transition">
+                    ${item.word} ✕
+                </span>
+            `).join('');
+
+            let sentence = selectedChips.map(c => c.word).join(' ');
+            sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1);
+            input.value = sentence;
+        }
+
+        function checkPracticeAnswer() {
+            const list = getFilteredPracticeList();
+            const item = list[currentPracticeIdx];
+            const inputVal = document.getElementById('user-final-input').value.trim();
+            const feedback = document.getElementById('practice-feedback');
+
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+
+            const cleanUser = inputVal.replace(/[.,]/g, '').toLowerCase().replace(/\s+/g, ' ');
+            const cleanAns = item.answer.replace(/[.,]/g, '').toLowerCase().replace(/\s+/g, ' ');
+            const cleanAlt = item.altAnswer ? item.altAnswer.replace(/[.,]/g, '').toLowerCase().replace(/\s+/g, ' ') : '';
+
+            const isCorrect = (cleanUser === cleanAns || (cleanAlt && cleanUser === cleanAlt));
+
+            if (isCorrect) {
+                feedback.classList.add('bg-emerald-50', 'border-emerald-200');
+                feedback.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">🎉</span>
+                        <div>
+                            <h4 class="font-bold text-emerald-900">정답입니다! 완벽해요!</h4>
+                            <p class="text-xs text-stone-700 font-mono mt-1"><strong>정답 문장:</strong> ${item.answer}</p>
+                            <p class="text-xs text-emerald-800 mt-2">💡 <strong>과거완료 해설:</strong> ${item.explanation}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                feedback.classList.add('bg-rose-50', 'border-rose-200');
+                feedback.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">💡</span>
+                        <div>
+                            <h4 class="font-bold text-rose-900">동사 형태(had + p.p.)나 단어 어순을 다시 점검해보세요.</h4>
+                            <p class="text-xs text-stone-700 font-mono mt-1"><strong>모범 정답:</strong> ${item.answer}</p>
+                            <p class="text-xs text-rose-800 mt-2">💡 <strong>과거완료 핵심:</strong> ${item.explanation}</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function nextPractice() {
+            const list = getFilteredPracticeList();
+            currentPracticeIdx = (currentPracticeIdx + 1) % list.length;
+            renderPracticeCard();
+        }
+
+        function prevPractice() {
+            const list = getFilteredPracticeList();
+            currentPracticeIdx = (currentPracticeIdx - 1 + list.length) % list.length;
+            renderPracticeCard();
+        }
+
+        // Quiz Renderer
+        function renderQuizList() {
+            const container = document.getElementById('quiz-wrapper');
+            container.innerHTML = oxQuizData.map((q, idx) => {
+                if (q.type === 'ox') {
+                    return `
+                        <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="px-2.5 py-0.5 bg-stone-100 text-stone-700 rounded text-xs font-bold">문제 ${idx + 1} (O/X 시제 판별)</span>
+                            </div>
+                            <p class="text-base font-bold text-stone-800 font-mono">"${q.question}"</p>
+                            
+                            <div class="flex gap-4 pt-2">
+                                <button onclick="setQuizAnswer(${q.id}, 'O')" id="q-${q.id}-O" class="flex-1 py-3 border-2 border-stone-200 hover:border-emerald-500 rounded-xl font-bold text-lg text-stone-700 transition">
+                                    ⭕ 맞음 (O)
+                                </button>
+                                <button onclick="setQuizAnswer(${q.id}, 'X')" id="q-${q.id}-X" class="flex-1 py-3 border-2 border-stone-200 hover:border-rose-500 rounded-xl font-bold text-lg text-stone-700 transition">
+                                    ❌ 틀림 (X)
+                                </button>
+                            </div>
+                            <div id="q-${q.id}-explain" class="hidden p-3 rounded-lg text-xs bg-stone-50 border border-stone-200"></div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 rounded text-xs font-bold">문제 ${idx + 1} (알맞은 시제 선택)</span>
+                            </div>
+                            <p class="text-base font-bold text-stone-800">${q.question}</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-2">
+                                ${q.options.map((opt, oIdx) => `
+                                    <button onclick="setQuizAnswer(${q.id}, ${oIdx})" id="q-${q.id}-opt-${oIdx}" class="p-3 border border-stone-200 hover:border-emerald-500 rounded-xl text-xs font-bold text-stone-700 transition">
+                                        ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div id="q-${q.id}-explain" class="hidden p-3 rounded-lg text-xs bg-stone-50 border border-stone-200"></div>
+                        </div>
+                    `;
+                }
+            }).join('') + `
+                <div class="pt-4">
+                    <button onclick="submitQuiz()" class="w-full py-4 bg-stone-900 hover:bg-stone-800 text-white text-base font-bold rounded-2xl shadow-lg transition">
+                        📊 제출하고 시제 성과 분석 보기
+                    </button>
+                </div>
+            `;
+        }
+
+        function setQuizAnswer(qId, val) {
+            userQuizAnswers[qId] = val;
+            const q = oxQuizData.find(item => item.id === qId);
+
+            if (q.type === 'ox') {
+                document.getElementById(`q-${qId}-O`).className = (val === 'O') 
+                    ? "flex-1 py-3 border-2 border-emerald-600 bg-emerald-50 rounded-xl font-bold text-lg text-emerald-800"
+                    : "flex-1 py-3 border-2 border-stone-200 rounded-xl font-bold text-lg text-stone-700";
+                document.getElementById(`q-${qId}-X`).className = (val === 'X') 
+                    ? "flex-1 py-3 border-2 border-rose-600 bg-rose-50 rounded-xl font-bold text-lg text-rose-800"
+                    : "flex-1 py-3 border-2 border-stone-200 rounded-xl font-bold text-lg text-stone-700";
+            } else {
+                q.options.forEach((_, oIdx) => {
+                    const btn = document.getElementById(`q-${qId}-opt-${oIdx}`);
+                    btn.className = (val === oIdx)
+                        ? "p-3 border-2 border-emerald-600 bg-emerald-50 rounded-xl text-xs font-bold text-emerald-900"
+                        : "p-3 border border-stone-200 rounded-xl text-xs font-bold text-stone-700";
+                });
+            }
+        }
+
+        let scoreChartInstance = null;
+
+        function submitQuiz() {
+            let correctCount = 0;
+
+            oxQuizData.forEach(q => {
+                const expBox = document.getElementById(`q-${q.id}-explain`);
+                expBox.classList.remove('hidden');
+
+                const userAns = userQuizAnswers[q.id];
+                let isRight = false;
+
+                if (q.type === 'ox') {
+                    isRight = (userAns === q.correctAnswer);
+                } else {
+                    isRight = (userAns === q.correctIdx);
+                }
+
+                if (isRight) {
+                    correctCount++;
+                    expBox.className = "p-3 rounded-lg text-xs bg-emerald-50 border border-emerald-200 text-emerald-900";
+                    expBox.innerHTML = `✅ <strong>정답!</strong> ${q.explanation} ${q.correctSentence ? `<br>👉 올바른 문장: <i>${q.correctSentence}</i>` : ''}`;
+                } else {
+                    expBox.className = "p-3 rounded-lg text-xs bg-rose-50 border border-rose-200 text-rose-900";
+                    expBox.innerHTML = `❌ <strong>오답!</strong> 정답: ${q.type === 'ox' ? q.correctAnswer : q.options[q.correctIdx]}.<br>${q.explanation} ${q.correctSentence ? `<br>👉 올바른 문장: <i>${q.correctSentence}</i>` : ''}`;
+                }
+            });
+
+            // Show results summary
+            const resultBox = document.getElementById('quiz-results');
+            resultBox.classList.remove('hidden');
+            document.getElementById('final-score-text').innerText = `${correctCount} / ${oxQuizData.length} 점`;
+
+            const scoreRatio = (correctCount / oxQuizData.length) * 100;
+            let diag = "";
+            if (scoreRatio === 100) {
+                diag = "🎉 과거완료(had p.p.) 및 시제 대조 능력이 완벽합니다! 모든 문법 법칙을 정확히 이해하고 계십니다.";
+            } else if (scoreRatio >= 70) {
+                diag = "👍 과거완료 시제 이해도가 훌륭합니다! 틀린 문항의 해설을 확인하고 대과거 기준점을 다시 점검해보세요.";
+            } else {
+                diag = "⚠️ 과거완료(had p.p.)와 기준 과거 시점의 차이 및 시간 부사절 규칙을 [12시제 총정리] 탭에서 다시 복습하기를 권장합니다.";
+            }
+            document.getElementById('diagnosis-text').innerText = diag;
+
+            // Render Chart.js
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            if (scoreChartInstance) scoreChartInstance.destroy();
+
+            scoreChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['정답', '오답'],
+                    datasets: [{
+                        data: [correctCount, oxQuizData.length - correctCount],
+                        backgroundColor: ['#2d5e43', '#e11d48']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetTest() {
+            userQuizAnswers = {};
+            document.getElementById('quiz-results').classList.add('hidden');
+            renderQuizList();
+        }
+    </script>
+</body>
+</html>
